@@ -1,0 +1,163 @@
+/* ===== Background Decorations ===== */
+.app-background {
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(ellipse 600px 600px at 20% 10%, rgba(0, 212, 255, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 500px 500px at 80% 80%, rgba(168, 85, 247, 0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 400px at 50% 50%, rgba(0, 255, 136, 0.03) 0%, transparent 70%);
+}
+
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ===== Glass Effects ===== */
+.glass-sidebar {
+  background: rgba(18, 18, 26, 0.8) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-card {
+  background: rgba(18, 18, 26, 0.6) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 212, 255, 0.3) !important;
+  box-shadow:
+    0 0 20px rgba(0, 212, 255, 0.1),
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 0 20px rgba(0, 212, 255, 0.02);
+}
+
+.glass-stat {
+  background: rgba(18, 18, 26, 0.5) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+.glass-header {
+  background: rgba(18, 18, 26, 0.85) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ===== Glow Effects ===== */
+.btn-glow {
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.25);
+  transition: all 0.3s ease;
+}
+
+.btn-glow:hover {
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.45), 0 0 60px rgba(0, 212, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.btn-glow:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.star-glow {
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.5));
+}
+
+/* ===== Micro-interactions ===== */
+.sidebar-item:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.sidebar-item-active {
+  background: rgba(0, 212, 255, 0.08) !important;
+  box-shadow: inset 4px 0 12px rgba(0, 212, 255, 0.1);
+}
+
+.tag-pill:hover {
+  filter: brightness(1.2);
+}
+
+/* ===== Empty State Float ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.empty-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ===== Loading Screen ===== */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.6), 0 0 80px rgba(0, 212, 255, 0.2); }
+}
+
+.logo-glow {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes typewriter-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.typewriter-cursor::after {
+  content: '|';
+  animation: typewriter-cursor 0.8s step-end infinite;
+  color: var(--accent-blue);
+  margin-left: 2px;
+}
+
+/* ===== Responsive: Tablet (768 - 1199px) ===== */
+@media (max-width: 1199px) {
+  .sidebar-desktop { width: 64px !important; }
+  .sidebar-desktop .sidebar-label { display: none; }
+  .sidebar-desktop .sidebar-count { display: none; }
+  .sidebar-desktop .sidebar-section-title { display: none; }
+  .main-desktop { margin-left: 64px !important; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .search-bar-desktop { width: 280px !important; }
+}
+
+/* ===== Responsive: Mobile (< 768px) ===== */
+@media (max-width: 767px) {
+  .sidebar-desktop { display: none !important; }
+  .header-title-text { display: none; }
+  .header-version { display: none; }
+  .search-bar-desktop { display: none !important; }
+  .main-desktop {
+    margin-left: 0 !important;
+    padding: 16px !important;
+    padding-bottom: 72px !important;
+  }
+  .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .stats-recent { display: none; }
+  .mobile-nav { display: flex !important; }
+}
+
+@media (min-width: 768px) {
+  .mobile-nav { display: none !important; }
+}
+
+/* ===== Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .empty-float { animation: none; }
+  .logo-glow { animation: none; }
+}
